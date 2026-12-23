@@ -1,5 +1,3 @@
-import json
-
 import requests
 
 # Send GET request to API
@@ -10,8 +8,6 @@ print("Status Code:", r.status_code)
 
 # Print the welcome message
 print("Result:", r.json()["message"])
-
-
 
 data = {
     "age": 37,

@@ -7,6 +7,7 @@ from pydantic import BaseModel, Field
 from ml.data import apply_label, process_data
 from ml.model import inference, load_model
 
+
 # DO NOT MODIFY
 class Data(BaseModel):
     age: int = Field(..., example=37)
@@ -26,6 +27,7 @@ class Data(BaseModel):
     hours_per_week: int = Field(..., example=40, alias="hours-per-week")
     native_country: str = Field(..., example="United-States", alias="native-country")
 
+
 # Find project folder
 project_path = os.path.dirname(os.path.abspath(__file__))
 
@@ -39,6 +41,7 @@ model = load_model(path)
 
 # Create a RESTful API using FastAPI
 app = FastAPI()
+
 
 # Return welcome messsage when API is accessed
 @app.get("/")

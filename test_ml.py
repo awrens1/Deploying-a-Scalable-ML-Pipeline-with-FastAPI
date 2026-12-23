@@ -4,6 +4,7 @@ from sklearn.ensemble import RandomForestClassifier
 from ml.model import train_model
 from ml.model import compute_model_metrics
 
+
 # Test that predictions convert to correct salary labels
 def test_apply_labels():
     assert apply_label(np.array([1])) == ">50K"
