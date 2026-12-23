@@ -1,28 +1,30 @@
-import pytest
-# TODO: add necessary import
+import numpy as np
+from ml.data import apply_label
+from sklearn.ensemble import RandomForestClassifier
+from ml.model import train_model
+from ml.model import compute_model_metrics
 
-# TODO: implement the first test. Change the function name and input as needed
-def test_one():
-    """
-    # add description for the first test
-    """
-    # Your code here
-    pass
-
-
-# TODO: implement the second test. Change the function name and input as needed
-def test_two():
-    """
-    # add description for the second test
-    """
-    # Your code here
-    pass
+# Test that predictions convert to correct salary labels
+def test_apply_labels():
+    assert apply_label(np.array([1])) == ">50K"
+    assert apply_label(np.array([0])) == "<=50K"
 
 
-# TODO: implement the third test. Change the function name and input as needed
-def test_three():
-    """
-    # add description for the third test
-    """
-    # Your code here
-    pass
+# Test that the model uses the Random Forest algorithm
+def test_train_model():
+    X = np.array([[1, 2], [3, 4]])
+    y = np.array([0, 1])
+    model = train_model(X, y)
+    assert isinstance(model, RandomForestClassifier)
+
+
+# Test that the models performance metrics are calc correct
+def test_compute_model_metrics():
+    y = np.array([0, 1, 0, 1])
+    preds = np.array([0, 1, 0, 1])
+
+    precision, recall, fbeta = compute_model_metrics(y, preds)
+
+    assert precision == 1.0
+    assert recall == 1.0
+    assert fbeta == 1.0
